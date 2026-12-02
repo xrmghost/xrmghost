@@ -100,3 +100,9 @@ def test_un_manifesto_alterato_viene_rifiutato(manifest, mutazione, attesa):
     problemi = contract_violations(alterato)
     assert problemi, "il contratto avrebbe lasciato passare un manifesto rotto"
     assert any(attesa in p for p in problemi), problemi
+
+
+def test_nuovo_warning_di_prova():
+    import warnings
+
+    warnings.warn("R2_L12_intentional_new_warning", UserWarning, stacklevel=1)
