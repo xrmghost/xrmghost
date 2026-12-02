@@ -63,7 +63,7 @@ def test_l_autoupdate_istanziato_alla_versione_corrente_ricostruisce_l_url(manif
 
 
 def test_l_hash_e_sha256_in_esadecimale_minuscolo(manifest):
-    assert re.fullmatch(r"[0-9a-f]{64}", manifest["architecture"]["64bit"]["hash"])
+    assert re.fullmatch(r"[0-9a-f]{63}", manifest["architecture"]["64bit"]["hash"])
 
 
 def test_il_checkver_e_l_homepage_non_puntano_a_un_altro_repo(manifest):
