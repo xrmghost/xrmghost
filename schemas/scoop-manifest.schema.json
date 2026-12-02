@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifesto Scoop dell'installer xg",
+  "description": "Contratto minimo che il bucket pubblica: tutto cio' che `scoop install xrmghost/xg` e `scoop update` leggono. Offline e senza riferimenti esterni.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["version", "description", "homepage", "license", "architecture", "env_add_path", "checkver", "autoupdate"],
+  "properties": {
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"},
+    "description": {"type": "string", "minLength": 1},
+    "homepage": {"type": "string", "pattern": "^https://"},
+    "license": {
+      "type": "object",
+      "required": ["identifier", "url"],
+      "properties": {
+        "identifier": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "pattern": "^https://"}
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "required": ["64bit"],
+      "additionalProperties": false,
+      "properties": {
+        "64bit": {
+          "type": "object",
+          "required": ["url", "hash"],
+          "additionalProperties": false,
+          "properties": {
+            "url": {"type": "string", "pattern": "^https://github\\.com/xrmghost/xrmghost/releases/download/v[^/]+/xrmghost-cli-[^/]+-full\\.zip$"},
+            "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        }
+      }
+    },
+    "env_add_path": {"type": "string"},
+    "checkver": {
+      "type": "object",
+      "required": ["github"],
+      "properties": {"github": {"type": "string", "pattern": "^https://github\\.com/xrmghost/xrmghost$"}}
+    },
+    "autoupdate": {
+      "type": "object",
+      "required": ["architecture", "hash"],
+      "properties": {
+        "architecture": {
+          "type": "object",
+          "required": ["64bit"],
+          "properties": {
+            "64bit": {
+              "type": "object",
+              "required": ["url"],
+              "properties": {"url": {"type": "string", "pattern": "\\$version"}}
+            }
+          }
+        },
+        "hash": {
+          "type": "object",
+          "required": ["url"],
+          "properties": {"url": {"const": "$url.sha256"}}
+        }
+      }
+    }
+  }
+}
