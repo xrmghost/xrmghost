@@ -1,0 +1,29 @@
+{
+  "version": "1.8.2",
+  "description": "Command-line interface for XrmGhost plugin execution and environment management.",
+  "homepage": "https://docs.xrmghost.tech/cli/",
+  "license": {
+    "identifier": "Proprietary",
+    "url": "https://www.xrmghost.tech/legal/xrmghost-license"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/xrmghost/xrmghost/releases/download/v1.8.2/xrmghost-cli-1.8.2-full.zip",
+      "hash": "fe76f6eb9cd448c7aa8ae756292035c78e6715ad6e9cc1b6d28db2b30584b080"
+    }
+  },
+  "env_add_path": ".",
+  "checkver": {
+    "github": "https://github.com/xrmghost/xrmghost"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/xrmghost/xrmghost/releases/download/v$version/xrmghost-cli-$version-full.zip"
+      }
+    },
+    "hash": {
+      "url": "$url.sha256"
+    }
+  }
+}
