@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    uses: xrmghost/.github/.github/workflows/ci-python.yml@6f8ff106253b8028633036237133c3d641fdcc8d
+    with:
+      manifest-schemas: '{"bucket/xg.json": "schemas/scoop-manifest.schema.json"}'
+      test-command: python -I -B -W error -m pytest -W error -p no:cacheprovider tests --junitxml=junit.xml
+      tests: real
+      warnings-as-errors: true
+      fail-on-cancelled: true
+      paths: '[]'
+  ci:
+    if: always()
+    needs: [python]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PYTHON: ${{ needs.python.result }}
+        run: test "$PYTHON" = success
